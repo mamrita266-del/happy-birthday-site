@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy 36th Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #d8eaff, #ffe6f0);
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 2rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .tagline {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #d6336c;
+    }
+    .banner-image {
+      max-width: 400px;
+      margin: 1rem auto;
+      border-radius: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    }
+    .timer {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .divider {
+      font-size: 2rem;
+      margin: 2rem 0;
+    }
+    .note {
+      font-size: 1.2rem;
+      margin: 1rem auto;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      margin: 2rem auto;
+      padding: 1.5rem;
+      max-width: 600px;
+      font-size: 1.2rem;
+    }
+    .hidden {
+      display: none;
+    }
+    .popup {
+      position: fixed;
+      bottom: -200px;
+      right: 20px;
+      background: #ffde59;
+      border-radius: 15px;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      transition: bottom 1s ease;
+      z-index: 999;
+    }
+    .music-control {
+      margin: 2rem;
+    }
+    button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff1493;
+    }
+    .flashing {
+      animation: flash 1s infinite alternate;
+      color: #d6336c;
+      font-weight: bold;
+    }
+    @keyframes flash {
+      from { opacity: 1; }
+      to { opacity: 0.3; }
+    }
+    .message {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 2rem auto;
+      line-height: 1.8;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <header>Happy 36th Birthday to my handsome devil!! 😈❤️</header>
+  <img src="IMG_4465.JPG" alt="Handsome Devil" class="banner-image">
+  <div class="tagline">“Theme of this year’s birthday is THIRTY SEXY 💃🔥”</div>
+
+  <section id="eve">
+    <h2>Birthday Eve (25th August, 20:00)</h2>
+    <div class="timer">⏰ Countdown to fun: <span id="countdown"></span></div>
+
+    <div class="card">
+      You know what’s the best part to start your birthday?? <br>
+      With… with… with… a pre-birthday surprise… <br><br>
+      <span class="flashing">GO, GO, GO Get readddyyyyyyy!! Or wait… I already have our bags packed!!! 🎒</span>
+      <br><br>
+      <button onclick="showBirthdayPlans()">Only press when ready for birthday lineup</button>
+    </div>
+  </section>
+
+  <div class="divider">🎈🎂🎉🎈 ~~~~~ 🎈🎂🎉🎈</div>
+
+  <section id="day" class="hidden">
+    <h2>Birthday Day (26th August)</h2>
+    <div class="card">🥐 Start the day with breakfast on our beloved couch (yes, I’ll even make the coffee or chai ☕). Gifts will follow shortly after – because what’s a birthday without ripping wrapping paper? 🎉</div>
+    <div class="card">🌳 A special picnic arranged by yours truly ❤️. Expect food and my award-winning service 🍱✨</div>
+    <div class="card">🚶‍♂️ A fun stroll in our beloved city and see the sights from Nemo rooftop. Expect some holding of hands and admiring our city one more time 💑🌃</div>
+    <div class="card">🍷 Dinner at one of our “very-recent” favourite spots 🍝. Wanna take a guess?? If you come with the right birthday spirit, the dinner could be on me 😉</div>
+    <div class="card">🍫 Your favourite sweet things to end the day, because nothing says true love like sugar highs before bedtime 😍🍬</div>
+    <div class="message">
+      <h3>Birthday message loading… 💌</h3>
+      <p>Happy Birthday to the life of the love of my life! To officially becoming thirty-sexy and adding that extra oomph to all our lives! 💖<br>
+      Love you, always. ❤️</p>
+    </div>
+  </section>
+
+  <audio id="birthdayMusic" autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div id="popup" class="popup">🎂 Happy Birthday!! 🥳</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Countdown Timer
+    const countdown = document.getElementById("countdown");
+    const targetDate = new Date("August 25, 2025 20:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if (distance < 0) {
+        countdown.innerHTML = "It's time for your surprise! 🎉";
+        return;
+      }
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+      const seconds = Math.floor((distance % (1000*60))/1000);
+      countdown.innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }, 1000);
+
+    // Confetti bursts
+    function randomConfetti() {
+      confetti({
+        particleCount: 100 + Math.floor(Math.random() * 100),
+        spread: 60 + Math.random() * 40,
+        origin: { y: 0.6 }
+      });
+    }
+    randomConfetti();
+    setInterval(randomConfetti, 10000); // every 10s
+
+    // Birthday popups
+    const popup = document.getElementById("popup");
+    function showPopup() {
+      popup.style.bottom = "20px";
+      setTimeout(() => popup.style.bottom = "-200px", 4000);
+    }
+    setInterval(showPopup, 2 * 60 * 1000); // every 2 minutes
+
+    // Reveal birthday lineup
+    function showBirthdayPlans() {
+      document.getElementById("day").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
